@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نسّق | الإقفال الشهري ووكلاء المحاسبة</title>
+<meta name="description" content="تطبيق إقفال شهري بقوائم جاهزة بأقسام محاسبية، ومكتبة وكلاء محاسبة تحسب مخرجات حقيقية وتصدّرها إلى Excel و PDF. يعمل على الموبايل واللاب وأوفلاين.">
+<meta name="theme-color" content="#0E6E5C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إقفال نسّق">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="skip" href="#view">تخطَّ إلى المحتوى</a>
+
+<header class="appbar" id="appbar">
+  <div class="appbar-in">
+    <button class="brand" id="brandBtn" type="button" aria-label="نسّق — الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" role="img" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M9 20.5l4.6 4.2L23 12.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-txt">
+        <strong id="brandName">نسّق</strong>
+        <small id="brandSub">الإقفال الشهري</small>
+      </span>
+    </button>
+
+    <div class="monthnav" id="monthNav">
+      <button type="button" class="iconbtn" id="monthPrev" aria-label="الشهر السابق">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="monthlabel" id="monthLabel" aria-live="polite">—</button>
+      <button type="button" class="iconbtn" id="monthNext" aria-label="الشهر التالي">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="appbar-actions">
+      <button type="button" class="iconbtn" id="themeBtn" aria-label="الوضع الليلي" title="الوضع الليلي">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="ic-moon"><path d="M20 14.5A8.5 8.5 0 019.5 4 7 7 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="iconbtn langbtn" id="langBtn" aria-label="English">EN</button>
+      <button type="button" class="iconbtn" id="printBtn" aria-label="طباعة" title="طباعة">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 9V4h10v5M7 19H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 15h10v5H7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<nav class="tabbar" id="tabbar" aria-label="أقسام التطبيق"></nav>
+
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="assets/js/app.js"></script>
+<noscript><p style="padding:24px;text-align:center">هذا التطبيق يحتاج تشغيل JavaScript في المتصفح.</p></noscript>
+</body>
+</html>
