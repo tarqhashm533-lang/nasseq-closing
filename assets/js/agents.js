@@ -2,6 +2,7 @@
    وكلاء المحاسبة — تعريفات ومحركات حساب بقواعد واضحة (بدون تخمين)
    ========================================================================== */
 import { toNum, round2, fmtNum, monthKeyOf } from './store.js';
+import { acctByRole } from './coa.js';
 
 const N = v => toNum(v);
 const sum = a => a.reduce((x, y) => x + (Number(y) || 0), 0);
@@ -445,14 +446,18 @@ const closingCalc = {
     const net = round2(pbt - tax);
     const retainedEnd = round2(opening + net - dividends);
 
+    const revA = acctByRole('revenue'), expA = acctByRole('expense-default'), vatA = acctByRole('vat');
+    const revN = revA ? `${revA.ar} (${revA.id})` : 'الإيرادات';
+    const expN = expA ? `${expA.ar} (${expA.id})` : 'المصروفات التشغيلية';
+    const vatN = vatA ? `${vatA.ar} (${vatA.id})` : 'ضريبة الدخل المستحقة';
     const entries = [
-      ['من ح/ الإيرادات — إلى ح/ ملخص الدخل', 'Dr. Revenue / Cr. Income summary', revenue],
+      [`من ح/ ${revN} — إلى ح/ ملخص الدخل`, 'Dr. Revenue / Cr. Income summary', revenue],
       ['من ح/ ملخص الدخل — إلى ح/ تكلفة المبيعات', 'Dr. Income summary / Cr. Cost of sales', cogs],
-      ['من ح/ ملخص الدخل — إلى ح/ المصروفات التشغيلية', 'Dr. Income summary / Cr. Operating expenses', opex]
+      [`من ح/ ملخص الدخل — إلى ح/ ${expN}`, 'Dr. Income summary / Cr. Operating expenses', opex]
     ];
     if (otherIncome) entries.push(['من ح/ إيرادات أخرى — إلى ح/ ملخص الدخل', 'Dr. Other income / Cr. Income summary', otherIncome]);
     if (otherExpense) entries.push(['من ح/ ملخص الدخل — إلى ح/ مصروفات أخرى', 'Dr. Income summary / Cr. Other expenses', otherExpense]);
-    if (tax) entries.push(['من ح/ ملخص الدخل — إلى ح/ ضريبة الدخل المستحقة', 'Dr. Income summary / Cr. Income tax payable', tax]);
+    if (tax) entries.push([`من ح/ ملخص الدخل — إلى ح/ ${vatN}`, 'Dr. Income summary / Cr. Tax payable', tax]);
     entries.push(['من ح/ ملخص الدخل — إلى ح/ الأرباح المحتجزة', 'Dr. Income summary / Cr. Retained earnings', net]);
     if (dividends) entries.push(['من ح/ الأرباح المحتجزة — إلى ح/ توزيعات مستحقة', 'Dr. Retained earnings / Cr. Dividends payable', dividends]);
 

@@ -5,6 +5,7 @@
 import { DB, monthKeyOf, dueDate, todayKey, daysBetween, uid, esc } from './store.js';
 import { t as tRaw } from './i18n.js';
 import { SECTIONS, ALL_ITEMS, ITEM_BY_ID, SECTION_BY_ID, STATUSES } from './data.js';
+import { setCoa, DEMO_COA } from './coa.js';
 
 export const state = {
   lang: 'ar',
@@ -17,7 +18,8 @@ export const state = {
   filters: { q: '', status: 'all', lateOnly: false },
   openSections: new Set(),
   agentInstalled: [],
-  agentFilter: { q: '', cat: 'all' }
+  agentFilter: { q: '', cat: 'all' },
+  coa: DEMO_COA
 };
 
 export function t(k) { return tRaw(state.lang, k); }
@@ -41,6 +43,7 @@ export async function loadAll() {
   state.lang = state.settings.lang === 'en' ? 'en' : 'ar';
   state.theme = state.settings.theme === 'dark' ? 'dark' : 'light';
   state.agentInstalled = (await DB.get('agentInstalled', [])) || [];
+  state.coa = setCoa(await DB.get('coa', null));
   const lastMonth = await DB.get('lastMonth', null);
   if (lastMonth) state.month = lastMonth;
   await loadMonth(state.month);
@@ -84,6 +87,11 @@ export async function saveRun(run) {
 export async function deleteRun(id) {
   state.runs = state.runs.filter(r => r.id !== id);
   await DB.set('runs', state.runs);
+}
+
+export async function saveCoa() {
+  await DB.set('coa', state.coa);
+  setCoa(state.coa);
 }
 
 export async function saveAgentInstalled() {

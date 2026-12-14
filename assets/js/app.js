@@ -14,6 +14,7 @@ import { SECTIONS, STATUSES } from './data.js';
 import { renderClosing, setRerender, openItemSheet } from './closing.js';
 import { renderAgents } from './agentui.js';
 import { renderReport, exportClosingXlsx, monthRuns } from './report.js';
+import { renderCoaSettings } from './coaui.js';
 import { AGENT_BY_ID } from './agents.js';
 
 const TABS = [
@@ -230,6 +231,7 @@ function renderSettings(root) {
       </div>
 
       <div class="stack">
+        <div id="coaWrap"></div>
         <div class="card">
           <div class="card-h"><h2>${esc(t('settings.data'))}</h2></div>
           <p class="small muted" style="margin-bottom:10px">${esc(t('settings.dataHint'))}</p>
@@ -255,6 +257,9 @@ function renderSettings(root) {
         </div>
       </div>
     </div>`;
+
+  const coaWrap = root.querySelector('#coaWrap');
+  if (coaWrap) renderCoaSettings(coaWrap);
 
   root.querySelector('#company').addEventListener('change', async (e) => { state.settings.company = e.target.value.trim(); await saveSettings(); toast(t('settings.saved')); });
   root.querySelector('#currency').addEventListener('change', async (e) => { state.settings.currency = e.target.value; await saveSettings(); });

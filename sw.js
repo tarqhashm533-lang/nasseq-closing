@@ -1,5 +1,5 @@
 /* نسّق — service worker: تشغيل أوفلاين */
-const CACHE = 'nasseq-closing-v1.0.0';
+const CACHE = 'nasseq-closing-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,8 @@ const ASSETS = [
   './assets/js/agents.js',
   './assets/js/report.js',
   './assets/js/xlsx.js',
+  './assets/js/coa.js',
+  './assets/js/coaui.js',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
