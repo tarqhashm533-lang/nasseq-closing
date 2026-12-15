@@ -524,3 +524,10 @@ table.tbl tr.row-total td{font-weight:800;background:var(--surface-2)}
   .report-head{flex-direction:column;gap:6px}
   .report-head .meta{text-align:start}
 }
+
+/* ---------- filter chips: wrap instead of clipping on small screens ---------- */
+@media (max-width:560px){
+  .toolbar .chips{flex-wrap:wrap;overflow:visible;max-width:100%}
+  .toolbar .chip{padding:5px 9px;font-size:.75rem;line-height:1.5}
+  .toolbar{gap:6px;padding:9px}
+}
