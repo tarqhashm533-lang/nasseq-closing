@@ -149,7 +149,7 @@ function renderWorkspace(root, agent) {
       </div>
     </div>
 
-    <div class="grid g-2">
+    <div class="grid g-run">
       <div class="stack">
         <div class="card">
           <div class="card-h"><h2>${esc(t('agents.inputs'))}</h2><span class="hint">${esc(t('agents.calcNote'))}</span></div>

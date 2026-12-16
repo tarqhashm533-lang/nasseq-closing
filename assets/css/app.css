@@ -172,6 +172,7 @@ html[data-theme="dark"] .ic-moon{transform:rotate(180deg)}
 .page-head h1{overflow-wrap:anywhere}
 .g-2{grid-template-columns:1fr}
 @media (min-width:900px){ .g-2{grid-template-columns:1.55fr 1fr} }
+.g-run{grid-template-columns:1fr}
 .stack{display:flex;flex-direction:column;gap:12px}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .spacer{flex:1}
