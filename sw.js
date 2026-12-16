@@ -1,5 +1,5 @@
 /* نسّق — service worker: تشغيل أوفلاين */
-const CACHE = 'nasseq-closing-v1.1.1';
+const CACHE = 'nasseq-closing-v1.1.2';
 const ASSETS = [
   './',
   './index.html',
